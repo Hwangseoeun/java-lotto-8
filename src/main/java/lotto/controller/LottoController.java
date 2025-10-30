@@ -33,8 +33,7 @@ public class LottoController {
     private PurchasePrice getPurchasePrice() {
         while(true) {
             try {
-                final PurchasePrice purchasePrice = inputView.inputPurchasePrice();
-                return purchasePrice;
+                return inputView.inputPurchasePrice();
             }
             catch (IllegalArgumentException e) {
                 outputView.outputExceptionMessage(e);
@@ -56,8 +55,7 @@ public class LottoController {
     private Lotto getWinningLotto() {
         while(true) {
             try {
-                final Lotto winningLotto = inputView.inputWinningLotto();
-                return winningLotto;
+                return inputView.inputWinningLotto();
             }
             catch (IllegalArgumentException e) {
                 outputView.outputExceptionMessage(e);
