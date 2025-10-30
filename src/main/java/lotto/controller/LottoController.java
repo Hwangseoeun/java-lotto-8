@@ -26,6 +26,8 @@ public class LottoController {
 
         final Lottos lottos = generateLottos(lottoQuantity);
         outputView.outputLottos(lottoQuantity, lottos);
+
+        final Lotto winningLotto = getWinningLotto();
     }
 
     private PurchasePrice getPurchasePrice() {
@@ -49,5 +51,17 @@ public class LottoController {
         }
 
         return new Lottos(lottos);
+    }
+
+    private Lotto getWinningLotto() {
+        while(true) {
+            try {
+                final Lotto winningLotto = inputView.inputWinningLotto();
+                return winningLotto;
+            }
+            catch (IllegalArgumentException e) {
+                outputView.outputExceptionMessage(e);
+            }
+        }
     }
 }
