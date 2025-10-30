@@ -66,4 +66,8 @@ public class Lotto {
 
         return buyingLottoNumbers.size();
     }
+
+    public boolean isMatchedBonusNumber(final BonusNumber bonusNumber) {
+        return numbers.contains(bonusNumber.getValue());
+    }
 }
