@@ -53,4 +53,10 @@ public class Lotto {
     public List<Integer> getNumbers() {
         return numbers;
     }
+
+    public void validateBonusNumber(final BonusNumber bonusNumber) {
+        if(numbers.contains(bonusNumber.getValue())) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호와 중복되는 숫자는 입력할 수 없어요.");
+        }
+    }
 }

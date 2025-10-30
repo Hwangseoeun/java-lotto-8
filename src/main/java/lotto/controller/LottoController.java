@@ -1,5 +1,6 @@
 package lotto.controller;
 
+import lotto.model.BonusNumber;
 import lotto.model.Lotto;
 import lotto.model.LottoQuantity;
 import lotto.model.Lottos;
@@ -28,6 +29,7 @@ public class LottoController {
         outputView.outputLottos(lottoQuantity, lottos);
 
         final Lotto winningLotto = getWinningLotto();
+        final BonusNumber bonusNumber = getBonusNumber(winningLotto);
     }
 
     private PurchasePrice getPurchasePrice() {
@@ -56,6 +58,20 @@ public class LottoController {
         while(true) {
             try {
                 return inputView.inputWinningLotto();
+            }
+            catch (IllegalArgumentException e) {
+                outputView.outputExceptionMessage(e);
+            }
+        }
+    }
+
+    private BonusNumber getBonusNumber(final Lotto winningLotto) {
+        while(true) {
+            try {
+                final BonusNumber bonusNumber = inputView.inputWinningBonusNumber();
+                winningLotto.validateBonusNumber(bonusNumber);
+
+                return bonusNumber;
             }
             catch (IllegalArgumentException e) {
                 outputView.outputExceptionMessage(e);

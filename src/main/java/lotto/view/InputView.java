@@ -1,6 +1,7 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import lotto.model.BonusNumber;
 import lotto.model.Lotto;
 import lotto.model.PurchasePrice;
 
@@ -41,5 +42,13 @@ public class InputView {
         if(!numbers.matches(pattern)) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 " + NUMBER_SEPARATOR_PATTERN + "를 기준으로 구분해야 해요.");
         }
+    }
+
+    public BonusNumber inputWinningBonusNumber() {
+        System.out.println(InputGuideMessage.INPUT_WINNING_BONUS_NUMBER_GUIDE_MESSAGE.getMessage());
+        final int numbers = Integer.parseInt(Console.readLine());
+        System.out.println();
+
+        return new BonusNumber(numbers);
     }
 }
