@@ -25,13 +25,13 @@ public class InputView {
     public Lotto inputWinningLotto() {
         System.out.println(InputGuideMessage.INPUT_WINNING_LOTTO_NUMBER_GUIDE_MESSAGE.getMessage());
         final String numbers = Console.readLine();
+        System.out.println();
+
         validateWinningLottoNumberSeparator(numbers);
 
         final List<Integer> lottoNumbers = Arrays.stream(numbers.split(NUMBER_SEPARATOR_PATTERN))
             .map(Integer::parseInt)
             .collect(Collectors.toList());
-
-        System.out.println();
 
         return new Lotto(lottoNumbers);
     }
