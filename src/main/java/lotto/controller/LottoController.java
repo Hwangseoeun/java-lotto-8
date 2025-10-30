@@ -25,6 +25,7 @@ public class LottoController {
         final LottoQuantity lottoQuantity = new LottoQuantity(purchasePrice.getValue());
 
         final Lottos lottos = generateLottos(lottoQuantity);
+        outputView.outputLottos(lottoQuantity, lottos);
     }
 
     private PurchasePrice getPurchasePrice() {
@@ -44,7 +45,6 @@ public class LottoController {
 
         for(int i = 0; i<lottoQuantity.getValue(); i++) {
             final Lotto lotto = Lotto.generate();
-
             lottos.add(lotto);
         }
 
