@@ -1,9 +1,14 @@
 package lotto.controller;
 
+import lotto.model.Lotto;
 import lotto.model.LottoQuantity;
+import lotto.model.Lottos;
 import lotto.model.PurchasePrice;
 import lotto.view.InputView;
 import lotto.view.OutputView;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class LottoController {
 
@@ -18,9 +23,11 @@ public class LottoController {
     public void startLottoMachine() {
         final PurchasePrice purchasePrice = getPurchasePrice();
         final LottoQuantity lottoQuantity = new LottoQuantity(purchasePrice.getValue());
+
+        final Lottos lottos = generateLottos(lottoQuantity);
     }
 
-    public PurchasePrice getPurchasePrice() {
+    private PurchasePrice getPurchasePrice() {
         while(true) {
             try {
                 final PurchasePrice purchasePrice = inputView.inputPurchasePrice();
@@ -30,5 +37,17 @@ public class LottoController {
                 outputView.outputExceptionMessage(e);
             }
         }
+    }
+
+    private Lottos generateLottos(final LottoQuantity lottoQuantity) {
+        List<Lotto> lottos = new ArrayList<>();
+
+        for(int i = 0; i<lottoQuantity.getValue(); i++) {
+            final Lotto lotto = Lotto.generate();
+
+            lottos.add(lotto);
+        }
+
+        return new Lottos(lottos);
     }
 }
