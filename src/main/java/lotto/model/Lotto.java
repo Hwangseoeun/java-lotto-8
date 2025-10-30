@@ -59,4 +59,11 @@ public class Lotto {
             throw new IllegalArgumentException("[ERROR] 당첨 번호와 중복되는 숫자는 입력할 수 없어요.");
         }
     }
+
+    public int countMatchedNumbers(final Lotto buyingLotto) {
+        final List<Integer> buyingLottoNumbers = buyingLotto.getNumbers();
+        buyingLottoNumbers.retainAll(numbers);
+
+        return buyingLottoNumbers.size();
+    }
 }
