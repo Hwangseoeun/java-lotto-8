@@ -4,6 +4,7 @@ import lotto.model.Lotto;
 import lotto.model.LottoQuantity;
 import lotto.model.Lottos;
 import lotto.model.Rank;
+import lotto.model.ReturnRate;
 import lotto.model.WinningRankCounter;
 
 import java.util.Map;
@@ -44,5 +45,9 @@ public class OutputView {
 
             System.out.println(String.format("%d개 일치 (%,d원) - %d개", rank.getMatchedNumberCount(), rank.getPrizeMoney(), count));
         }
+    }
+
+    public void outputReturnRate(final ReturnRate returnRate) {
+        System.out.println(String.format(OutputGuideMessage.OUTPUT_RETURN_RATE_GUIDE_MESSAGE.getMessage(), returnRate.getReturnRate(), '%'));
     }
 }

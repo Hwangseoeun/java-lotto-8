@@ -1,12 +1,12 @@
 package lotto.model;
 
-public class ReturnRateCalculator {
+public class ReturnRate {
 
     private static final int RATE = 100;
 
     private final float returnRate;
 
-    public ReturnRateCalculator(final int totalReturn, final int purchasePrice) {
+    public ReturnRate(final int totalReturn, final int purchasePrice) {
         this.returnRate = calculateReturnRate(totalReturn, purchasePrice);
     }
 
