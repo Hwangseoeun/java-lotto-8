@@ -11,7 +11,7 @@ public class WinningRankCounter {
     private final Map<Rank, Integer> result = new EnumMap<>(Rank.class);
 
     public WinningRankCounter() {
-        for (Rank rank : Rank.values()) {
+        for(Rank rank : Rank.values()) {
             result.put(rank, DEFAULT_COUNT);
         }
     }
@@ -22,6 +22,16 @@ public class WinningRankCounter {
 
     public Map<Rank, Integer> getResult() {
         return result;
+    }
+
+    public int calculateReturn() {
+        int totalReturn = 0;
+
+        for(Rank rank : Rank.values()) {
+            totalReturn += rank.getPrizeMoney() * result.get(rank);
+        }
+
+        return totalReturn;
     }
 
     public int getCount(Rank rank) {

@@ -6,6 +6,7 @@ import lotto.model.LottoQuantity;
 import lotto.model.Lottos;
 import lotto.model.PurchasePrice;
 import lotto.model.Rank;
+import lotto.model.ReturnRateCalculator;
 import lotto.model.WinningRankCounter;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -36,6 +37,9 @@ public class LottoController {
         final WinningRankCounter winningRankCounter = new WinningRankCounter();
         judgeRank(winningRankCounter, lottos, winningLotto, bonusNumber);
         outputView.outputWinningResult(winningRankCounter);
+
+        final int totalReturn = winningRankCounter.calculateReturn();
+        final ReturnRateCalculator returnRate = new ReturnRateCalculator(totalReturn, purchasePrice.getValue());
     }
 
     private PurchasePrice getPurchasePrice() {
