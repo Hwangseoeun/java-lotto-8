@@ -3,6 +3,7 @@ package lotto.model;
 import lotto.generator.RandomLottoNumbersGenerator;
 import lotto.generator.RandomNumberGenerator;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -18,9 +19,8 @@ public class Lotto {
     public Lotto(final List<Integer> numbers) {
         validateNumberRange(numbers);
         validateNumberCount(numbers);
-        sortNumbers(numbers);
 
-        this.numbers = numbers;
+        this.numbers = sortNumbers(numbers);
     }
 
     private void validateNumberRange(final List<Integer> numbers) {
@@ -39,8 +39,11 @@ public class Lotto {
         }
     }
 
-    private void sortNumbers(final List<Integer> numbers) {
-        numbers.sort(Integer::compareTo);
+    private List<Integer> sortNumbers(final List<Integer> numbers) {
+        final List<Integer> sortNumbers = new ArrayList<>(numbers);
+        sortNumbers.sort(Integer::compareTo);
+
+        return sortNumbers;
     }
 
     public static Lotto generate() {
