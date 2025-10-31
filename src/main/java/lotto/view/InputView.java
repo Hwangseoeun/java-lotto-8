@@ -16,7 +16,7 @@ public class InputView {
 
     public PurchasePrice inputPurchasePrice() {
         System.out.println(InputGuideMessage.INPUT_PURCHASE_PRICE_GUIDE_MESSAGE.getMessage());
-        final int price = Integer.parseInt(Console.readLine());
+        final String price = Console.readLine();
         System.out.println();
 
         return new PurchasePrice(price);
@@ -46,7 +46,7 @@ public class InputView {
 
     public BonusNumber inputWinningBonusNumber() {
         System.out.println(InputGuideMessage.INPUT_WINNING_BONUS_NUMBER_GUIDE_MESSAGE.getMessage());
-        final int numbers = Integer.parseInt(Console.readLine());
+        final String numbers = Console.readLine();
         System.out.println();
 
         return new BonusNumber(numbers);
