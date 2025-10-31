@@ -5,6 +5,8 @@ import lotto.model.Lotto;
 import lotto.model.LottoQuantity;
 import lotto.model.Lottos;
 import lotto.model.PurchasePrice;
+import lotto.model.Rank;
+import lotto.model.RankCounter;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -30,6 +32,9 @@ public class LottoController {
 
         final Lotto winningLotto = getWinningLotto();
         final BonusNumber bonusNumber = getBonusNumber(winningLotto);
+
+        final RankCounter rankCounter = new RankCounter();
+        judgeRank(rankCounter, lottos, winningLotto, bonusNumber);
     }
 
     private PurchasePrice getPurchasePrice() {
@@ -76,6 +81,16 @@ public class LottoController {
             catch (IllegalArgumentException e) {
                 outputView.outputExceptionMessage(e);
             }
+        }
+    }
+
+    private void judgeRank(final RankCounter rankCounter, final Lottos lottos, final Lotto winningLotto, final BonusNumber bonusNumber) {
+        for(Lotto buyingLotto : lottos.getValue()) {
+            final boolean isMatchedBonusNumber = buyingLotto.isMatchedBonusNumber(bonusNumber);
+            final int matchedNumbersCount = buyingLotto.countMatchedNumbers(winningLotto);
+
+            final Rank rank = Rank.of(matchedNumbersCount, isMatchedBonusNumber);
+            rankCounter.increase(rank);
         }
     }
 }

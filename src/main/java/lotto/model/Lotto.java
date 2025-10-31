@@ -60,11 +60,11 @@ public class Lotto {
         }
     }
 
-    public int countMatchedNumbers(final Lotto buyingLotto) {
-        final List<Integer> buyingLottoNumbers = buyingLotto.getNumbers();
-        buyingLottoNumbers.retainAll(numbers);
+    public int countMatchedNumbers(final Lotto winningLotto) {
+        final List<Integer> winningLottoNumbers = winningLotto.getNumbers();
+        numbers.retainAll(winningLottoNumbers);
 
-        return buyingLottoNumbers.size();
+        return numbers.size();
     }
 
     public boolean isMatchedBonusNumber(final BonusNumber bonusNumber) {
