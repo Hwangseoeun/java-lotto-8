@@ -5,12 +5,12 @@ import java.util.function.BiFunction;
 
 public enum Rank {
 
-    FIRST_PRIZE(6, 2000000000, (matchedCount, isBonusMatched) -> matchedCount == 6),
-    SECOND_PRIZE(5, 30000000, (matchedCount, isBonusMatched) -> matchedCount == 5 && isBonusMatched),
-    THIRD_PRIZE(5, 1500000, (matchedCount, isBonusMatched) -> matchedCount == 5 && !isBonusMatched),
-    FOURTH_PRIZE(4, 50000, (matchedCount, isBonusMatched) -> matchedCount == 4),
-    FIFTH_PRIZE(3, 5000, (matchedCount, isBonusMatched) -> matchedCount == 3),
     NONE(0, 0, (matchedCount, isBonusMatched) -> matchedCount == 0),
+    FIFTH_PRIZE(3, 5000, (matchedCount, isBonusMatched) -> matchedCount == 3),
+    FOURTH_PRIZE(4, 50000, (matchedCount, isBonusMatched) -> matchedCount == 4),
+    THIRD_PRIZE(5, 1500000, (matchedCount, isBonusMatched) -> matchedCount == 5 && !isBonusMatched),
+    SECOND_PRIZE(5, 30000000, (matchedCount, isBonusMatched) -> matchedCount == 5 && isBonusMatched),
+    FIRST_PRIZE(6, 2000000000, (matchedCount, isBonusMatched) -> matchedCount == 6),
     ;
 
     private final int matchedNumberCount;

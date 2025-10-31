@@ -35,6 +35,7 @@ public class LottoController {
 
         final WinningRankCounter winningRankCounter = new WinningRankCounter();
         judgeRank(winningRankCounter, lottos, winningLotto, bonusNumber);
+        outputView.outputWinningResult(winningRankCounter);
     }
 
     private PurchasePrice getPurchasePrice() {
