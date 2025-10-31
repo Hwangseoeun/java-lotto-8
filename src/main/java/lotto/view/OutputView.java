@@ -39,11 +39,11 @@ public class OutputView {
             }
 
             if(rank == Rank.SECOND_PRIZE) {
-                System.out.println(String.format("%d개 일치, 보너스 볼 일치 (%,d원) - %d개", rank.getMatchedNumberCount(), rank.getPrizeMoney(), count));
+                System.out.println(String.format(OutputGuideMessage.OUTPUT_WINNING_RESULT_SECOND_PRIZE_GUIDE_MESSAGE.getMessage(), rank.getMatchedNumberCount(), rank.getPrizeMoney(), count));
                 continue;
             }
 
-            System.out.println(String.format("%d개 일치 (%,d원) - %d개", rank.getMatchedNumberCount(), rank.getPrizeMoney(), count));
+            System.out.println(String.format(OutputGuideMessage.OUTPUT_WINNING_RESULT_OTHER_PRIZE_GUIDE_MESSAGE.getMessage(), rank.getMatchedNumberCount(), rank.getPrizeMoney(), count));
         }
     }
 
