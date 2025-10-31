@@ -16,7 +16,7 @@ public class WinningRankCounter {
         }
     }
 
-    public void increase(Rank rank) {
+    public void increase(final Rank rank) {
         result.put(rank, result.get(rank) + INCREASE_UNIT);
     }
 
@@ -32,9 +32,5 @@ public class WinningRankCounter {
         }
 
         return totalReturn;
-    }
-
-    public int getCount(Rank rank) {
-        return result.get(rank);
     }
 }

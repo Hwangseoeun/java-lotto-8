@@ -6,8 +6,8 @@ public class LottoQuantity {
 
     private final int value;
 
-    public LottoQuantity(final int purchasePrice) {
-        this.value = calculateQuantity(purchasePrice);
+    public LottoQuantity(final PurchasePrice purchasePrice) {
+        this.value = calculateQuantity(purchasePrice.getValue());
     }
 
     private int calculateQuantity(final int purchasePrice) {

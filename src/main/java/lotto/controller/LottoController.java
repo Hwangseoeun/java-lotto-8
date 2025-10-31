@@ -26,7 +26,7 @@ public class LottoController {
 
     public void startLottoMachine() {
         final PurchasePrice purchasePrice = getPurchasePrice();
-        final LottoQuantity lottoQuantity = new LottoQuantity(purchasePrice.getValue());
+        final LottoQuantity lottoQuantity = new LottoQuantity(purchasePrice);
 
         final Lottos lottos = generateLottos(lottoQuantity);
         outputView.outputLottos(lottoQuantity, lottos);
@@ -39,7 +39,7 @@ public class LottoController {
         outputView.outputWinningResult(winningRankCounter);
 
         final int totalReturn = winningRankCounter.calculateReturn();
-        final ReturnRate returnRate = new ReturnRate(totalReturn, purchasePrice.getValue());
+        final ReturnRate returnRate = new ReturnRate(totalReturn, purchasePrice);
         outputView.outputReturnRate(returnRate);
     }
 
@@ -57,7 +57,7 @@ public class LottoController {
     private Lottos generateLottos(final LottoQuantity lottoQuantity) {
         List<Lotto> lottos = new ArrayList<>();
 
-        for(int i = 0; i<lottoQuantity.getValue(); i++) {
+        for(int i = 0; i < lottoQuantity.getValue(); i++) {
             final Lotto lotto = Lotto.generate();
             lottos.add(lotto);
         }

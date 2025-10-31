@@ -6,8 +6,8 @@ public class ReturnRate {
 
     private final float returnRate;
 
-    public ReturnRate(final int totalReturn, final int purchasePrice) {
-        this.returnRate = calculateReturnRate(totalReturn, purchasePrice);
+    public ReturnRate(final int totalReturn, final PurchasePrice purchasePrice) {
+        this.returnRate = calculateReturnRate(totalReturn, purchasePrice.getValue());
     }
 
     private float calculateReturnRate(final int totalReturn, final int purchasePrice) {
