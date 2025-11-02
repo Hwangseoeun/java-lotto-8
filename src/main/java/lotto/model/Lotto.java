@@ -57,9 +57,11 @@ public class Lotto {
 
     public int countMatchedNumbers(final Lotto winningLotto) {
         final List<Integer> winningLottoNumbers = winningLotto.getNumbers();
-        numbers.retainAll(winningLottoNumbers);
 
-        return numbers.size();
+        final List<Integer> copyNumbers = new ArrayList<>(numbers);
+        copyNumbers.retainAll(winningLottoNumbers);
+
+        return copyNumbers.size();
     }
 
     public boolean isMatchedBonusNumber(final BonusNumber bonusNumber) {
