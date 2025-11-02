@@ -40,7 +40,7 @@ class ReturnRateTest {
         final ReturnRate returnRate = createReturnRate(totalReturn, purchasePrice);
 
         //Then
-        assertThat(returnRate.getReturnRate()).isEqualTo(expected);
+        assertThat(returnRate.getValue()).isEqualTo(expected);
     }
 
 }

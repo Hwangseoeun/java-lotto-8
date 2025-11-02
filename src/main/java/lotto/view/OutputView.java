@@ -48,6 +48,6 @@ public class OutputView {
     }
 
     public void outputReturnRate(final ReturnRate returnRate) {
-        System.out.println(String.format(OutputGuideMessage.OUTPUT_RETURN_RATE_GUIDE_MESSAGE.getMessage(), returnRate.getReturnRate(), '%'));
+        System.out.println(String.format(OutputGuideMessage.OUTPUT_RETURN_RATE_GUIDE_MESSAGE.getMessage(), returnRate.getValue(), '%'));
     }
 }
