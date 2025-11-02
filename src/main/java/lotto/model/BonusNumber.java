@@ -4,7 +4,7 @@ import java.util.List;
 
 public class BonusNumber {
 
-    private static final String TYPE_PATTERN = "\\d";
+    private static final String TYPE_PATTERN = "\\d+";
     private static final int MIN_NUMBER = 1;
     private static final int MAX_NUMBER = 45;
 
@@ -20,7 +20,7 @@ public class BonusNumber {
     }
 
     private void validateType(final String number) {
-        if(!number.matches("[" + TYPE_PATTERN + "+]")) {
+        if(!number.matches(TYPE_PATTERN)) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 숫자로만 입력해야 해요.");
         }
     }
