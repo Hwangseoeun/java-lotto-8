@@ -1,6 +1,5 @@
 package lotto.model;
 
-import lotto.generator.RandomLottoNumbersGenerator;
 import lotto.generator.RandomNumberGenerator;
 
 import java.util.ArrayList;
@@ -46,8 +45,7 @@ public class Lotto {
         return sortNumbers;
     }
 
-    public static Lotto generate() {
-        final RandomNumberGenerator randomNumberGenerator = new RandomLottoNumbersGenerator();
+    public static Lotto generate(final RandomNumberGenerator randomNumberGenerator) {
         final List<Integer> numbers = randomNumberGenerator.pickRandomLottoNumbers(RandomNumberGenerator.MIN_RANDOM_NUMBER, RandomNumberGenerator.MAX_RANDOM_NUMBER, RandomNumberGenerator.NUMBER_COUNT);
 
         return new Lotto(numbers);

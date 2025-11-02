@@ -1,5 +1,7 @@
 package lotto.controller;
 
+import lotto.generator.RandomLottoNumbersGenerator;
+import lotto.generator.RandomNumberGenerator;
 import lotto.model.BonusNumber;
 import lotto.model.Lotto;
 import lotto.model.LottoQuantity;
@@ -55,10 +57,11 @@ public class LottoController {
     }
 
     private Lottos generateLottos(final LottoQuantity lottoQuantity) {
+        final RandomNumberGenerator randomNumberGenerator = new RandomLottoNumbersGenerator();
         List<Lotto> lottos = new ArrayList<>();
 
         for(int i = 0; i < lottoQuantity.getValue(); i++) {
-            final Lotto lotto = Lotto.generate();
+            final Lotto lotto = Lotto.generate(randomNumberGenerator);
             lottos.add(lotto);
         }
 
