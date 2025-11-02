@@ -42,5 +42,4 @@ class ReturnRateTest {
         //Then
         assertThat(returnRate.getValue()).isEqualTo(expected);
     }
-
 }

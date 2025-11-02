@@ -33,7 +33,7 @@ public class Lotto {
     private void validateNumberCount(final List<Integer> numbers) {
         final Set<Integer> setNumbers = new HashSet<>(numbers);
 
-        if (setNumbers.size() != NUMBER_COUNT) {
+        if(setNumbers.size() != NUMBER_COUNT) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 중복되면 안되며 번호는 " + NUMBER_COUNT + "개여야 해요.");
         }
     }
