@@ -1,8 +1,6 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
-import lotto.model.Lotto;
-import lotto.model.PurchasePrice;
 
 import java.util.Arrays;
 import java.util.List;
@@ -13,15 +11,15 @@ public class InputView {
     private static final String NUMBER_SEPARATOR_PATTERN = ",";
     private static final String NUMBER_PATTERN = "0-9";
 
-    public PurchasePrice inputPurchasePrice() {
+    public String inputPurchasePrice() {
         System.out.println(InputGuideMessage.INPUT_PURCHASE_PRICE_GUIDE_MESSAGE.getMessage());
         final String price = Console.readLine();
         System.out.println();
 
-        return new PurchasePrice(price);
+        return price;
     }
 
-    public Lotto inputWinningLotto() {
+    public List<Integer> inputWinningLotto() {
         System.out.println(InputGuideMessage.INPUT_WINNING_LOTTO_NUMBER_GUIDE_MESSAGE.getMessage());
         final String numbers = Console.readLine();
         System.out.println();
@@ -32,7 +30,7 @@ public class InputView {
             .map(Integer::parseInt)
             .collect(Collectors.toList());
 
-        return new Lotto(lottoNumbers);
+        return lottoNumbers;
     }
 
     private void validateWinningLottoNumberSeparator(final String numbers) {
