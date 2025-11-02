@@ -31,6 +31,10 @@ public enum Rank {
         return prizeMoney;
     }
 
+    public BiFunction<Integer, Boolean, Boolean> getIsMatchedCondition() {
+        return isMatchedCondition;
+    }
+
     public static Rank of(final int matchedCount, final boolean isBonusMatched) {
         return Arrays.stream(values())
             .filter(rank -> rank.isMatchedCondition.apply(matchedCount, isBonusMatched))
