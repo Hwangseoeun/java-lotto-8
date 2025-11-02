@@ -79,10 +79,9 @@ public class LottoController {
     private BonusNumber getBonusNumber(final Lotto winningLotto) {
         while(true) {
             try {
-                final BonusNumber bonusNumber = inputView.inputWinningBonusNumber();
-                winningLotto.validateBonusNumber(bonusNumber);
+                final String bonusNumber = inputView.inputWinningBonusNumber();
 
-                return bonusNumber;
+                return new BonusNumber(bonusNumber, winningLotto);
             }
             catch (IllegalArgumentException e) {
                 outputView.outputExceptionMessage(e);

@@ -1,7 +1,6 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
-import lotto.model.BonusNumber;
 import lotto.model.Lotto;
 import lotto.model.PurchasePrice;
 
@@ -44,11 +43,11 @@ public class InputView {
         }
     }
 
-    public BonusNumber inputWinningBonusNumber() {
+    public String inputWinningBonusNumber() {
         System.out.println(InputGuideMessage.INPUT_WINNING_BONUS_NUMBER_GUIDE_MESSAGE.getMessage());
         final String numbers = Console.readLine();
         System.out.println();
 
-        return new BonusNumber(numbers);
+        return numbers;
     }
 }
